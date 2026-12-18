@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VoxelSat is a simple CubeSat mission designer. Pick a 1U–12U frame, choose your payload and subsystems, check mass and power budgets, and export a mission brief.">
+  <meta name="theme-color" content="#F3F0E7">
+  <title>VoxelSat — Design your CubeSat</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#designer">Skip to the designer</a>
+
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.4 4.4L19 7.3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.2L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.2L20 15.5"/><path d="M20 20v-4.5h-4.5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21.2 20H2.8L12 3.8Z"/><path d="M12 9.2v4.9"/><path d="M12 17.1h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M12 11v5.3"/><path d="M12 7.8h.01"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.8 4.6 13.1h6.1L10.9 21l8.5-10.6h-6.1L13 2.8Z"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="12" cy="17.6" r="1.1" fill="currentColor" stroke="none"/><path d="M7.8 13.4a6 6 0 0 1 8.4 0"/><path d="M4.7 10a10.4 10.4 0 0 1 14.6 0"/><path d="M12 17.6V4.8"/></symbol>
+    <symbol id="i-adcs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="1.3"/><path d="M12 2.5v3.9M12 17.6v3.9M2.5 12h3.9M17.6 12h3.9"/><path d="m17.8 3.4 2.8 1.4-1.4 2.8"/></symbol>
+    <symbol id="i-structure" viewBox="0 0 24 24"><path d="M12 2.7 20 7.3v9.4L12 21.3 4 16.7V7.3L12 2.7Z"/><path d="M4.3 7.5 12 12l7.7-4.5M12 12v9"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3.3" y="6.8" width="17.4" height="12.7" rx="2.6"/><circle cx="12" cy="13.2" r="3.3"/><path d="m8.2 6.8 1.2-2.4h5.2l1.2 2.4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11.2M7.5 10.2l4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3.8h10V8"/><path d="M7 17H5a2 2 0 0 1-2-2v-4.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-2"/><rect x="7" y="13.8" width="10" height="6.8" rx="1.2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2"/><path d="M15.5 5.5H6.5a2 2 0 0 0-2 2v9"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="VoxelSat — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="6.5" y="2.6" width="11" height="5.4" rx="1.4" fill="#D9F26B"/><rect x="6.5" y="9.3" width="11" height="5.4" rx="1.4" fill="#F8F5EC"/><rect x="6.5" y="16" width="11" height="5.4" rx="1.4" fill="#E86232"/></svg>
+        </span>
+        <span class="brand-word">voxel<span>sat</span></span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary navigation">
+        <a class="nav-link is-active" href="#designer" aria-current="location">Designer</a>
+        <a class="nav-link" href="#basics">CubeSat basics</a>
+      </nav>
+
+      <div class="top-actions">
+        <div class="save-state" id="saveState" data-state="saved">
+          <span class="save-dot" aria-hidden="true"></span>
+          <span id="saveText">Saved locally</span>
+        </div>
+        <button class="btn btn-ghost" id="resetBtn" type="button" aria-label="Start over">
+          <svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg>
+          <span class="btn-label">Start over</span>
+        </button>
+        <button class="btn btn-primary" id="exportBtn" type="button">
+          <span>Export brief</span>
+          <span class="btn-orb" aria-hidden="true"><svg class="icon"><use href="#i-arrow"></use></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>CubeSat mission designer</p>
+        <h1 id="heroTitle">Your mission.<br>Your <em>CubeSat.</em></h1>
+        <p class="hero-lede">Choose a 1U–12U frame, pick what's on board, and watch your mass and power budgets take shape in real time. No CAD degree required.</p>
+      </div>
+      <div class="hero-steps">
+        <p class="mini-label">A three-step start</p>
+        <ol class="hero-step-list">
+          <li>
+            <span class="hero-step-num">01</span>
+            <div><strong>Pick a frame.</strong><span>Start small at 1U or stretch out to 12U.</span></div>
+          </li>
+          <li>
+            <span class="hero-step-num">02</span>
+            <div><strong>Make it yours.</strong><span>Add a mission, a payload, and core systems.</span></div>
+          </li>
+          <li>
+            <span class="hero-step-num">03</span>
+            <div><strong>Check the numbers.</strong><span>Export a brief when it all adds up.</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="workspace" id="designer" tabindex="-1" aria-label="CubeSat designer">
+      <div class="controls">
+
+        <!-- 01 — Frame -->
+        <section class="panel" aria-labelledby="framePanelTitle">
+          <p class="section-tag"><span class="section-tag-num">01</span>Frame</p>
+          <h2 class="panel-title" id="framePanelTitle">Choose your starting point.</h2>
+          <p class="panel-sub">Every build begins with a standard CubeSat frame. Not sure? 3U is a versatile place to start.</p>
+
+          <fieldset class="frame-fieldset">
+            <legend class="sr-only">Frame size</legend>
+            <div class="frame-grid" id="frameGrid">
+              <label class="frame-card">
+                <input class="sr-only" type="radio" name="frame" value="1U">
+                <span class="frame-card-top">
+                  <span class="frame-icon" aria-hidden="true">
+                    <svg class="frame-svg" viewBox="0 0 44 44"><rect x="15" y="15" width="14" height="14" rx="2.2" fill="currentColor" fill-opacity=".09"/></svg>
+                  </span>
+                  <span class="frame-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                </span>
+                <span class="frame-name">1U</span>
+              </label>
+              <label class="frame-card">
+                <input class="sr-only" type="radio" name="frame" value="2U">
+                <span class="frame-card-top">
+                  <span class="frame-icon" aria-hidden="true">
+                    <svg class="frame-svg" viewBox="0 0 44 44"><rect x="15" y="8" width="14" height="28" rx="2.2" fill="currentColor" fill-opacity=".09"/><path d="M15 22h14"/></svg>
+                  </span>
+                  <span class="frame-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                </span>
+                <span class="frame-name">2U</span>
+              </label>
+              <label class="frame-card is-selected">
+                <input class="sr-only" type="radio" name="frame" value="3U" checked>
+                <span class="frame-card-top">
+                  <span class="frame-icon" aria-hidden="true">
+                    <svg class="frame-svg" viewBox="0 0 44 44"><rect x="15" y="4" width="14" height="36" rx="2.2" fill="currentColor" fill-opacity=".09"/><path d="M15 16h14M15 28h14"/></svg>
+                  </span>
+                  <span class="frame-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                </span>
+                <span class="frame-name">3U</span>
+              </label>
+              <label class="frame-card">
+                <input class="sr-only" type="radio" name="frame" value="6U">
+                <span class="frame-card-top">
+                  <span class="frame-icon" aria-hidden="true">
+                    <svg class="frame-svg" viewBox="0 0 44 44"><rect x="9" y="7" width="26" height="30" rx="2.2" fill="currentColor" fill-opacity=".09"/><path d="M22 7v30M9 17h26M9 27h26"/></svg>
+                  </span>
+                  <span class="frame-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                </span>
+                <span class="frame-name">6U</span>
+              </label>
+              <label class="frame-card">
+                <input class="sr-only" type="radio" name="frame" value="12U">
+                <span class="frame-card-top">
+                  <span class="frame-icon" aria-hidden="true">
+                    <svg class="frame-svg" viewBox="0 0 44 44"><rect x="8" y="4" width="28" height="36" rx="2.2" fill="currentColor" fill-opacity=".09"/><path d="M17.3 4v36M26.7 4v36M8 13h28M8 22h28M8 31h28"/></svg>
+                  </span>
+                  <span class="frame-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                </span>
+                <span class="frame-name">12U</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="frame-spec">
+            <div class="frame-spec-item">
+              <span>Dimensions</span>
+              <strong id="specDims">100 × 100 × 340.5 mm</strong>
+            </div>
+            <div class="frame-spec-item">
+              <span>Mass allowance</span>
+              <strong id="specMass">6 kg</strong>
+            </div>
+            <div class="frame-spec-item">
+              <span>Solar estimate</span>
+              <strong id="specSolar">6.0 W</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 — Mission -->
+        <section class="panel" aria-labelledby="missionPanelTitle">
+          <p class="section-tag"><span class="section-tag-num">02</span>Mission</p>
+          <h2 class="panel-title" id="missionPanelTitle">Give it a reason to fly.</h2>
+          <p class="panel-sub">Name the mission and set the scene. These details shape your brief, not the engineering estimates.</p>
+
+          <div class="form-grid">
+            <div class="field field--wide">
+              <label class="field-label" for="missionName">Mission name <span class="field-aside">Shown on your brief</span></label>
+              <input class="input" id="missionName" type="text" maxlength="32" value="Aurora-1" placeholder="e.g. Aurora-1" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label class="field-label" for="missionType">Mission type</label>
+              <div class="select-wrap">
+                <select class="select" id="missionType">
+                  <option value="earth" selected>Earth observation</option>
+                  <option value="comms">Communications</option>
+                  <option value="science">Space science</option>
+                  <option value="tech">Technology demo</option>
+                  <option value="education">Education &amp; outreach</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="orbit">Target orbit</label>
+              <div class="select-wrap">
+                <select class="select" id="orbit">
+                  <option value="sso550" selected>Sun-synchronous · 550 km</option>
+                  <option value="leo400">Low Earth orbit · 400 km</option>
+                  <option value="leo700">Low Earth orbit · 700 km</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 — Onboard systems -->
+        <section class="panel" aria-labelledby="systemsPanelTitle">
+          <p class="section-tag"><span class="section-tag-num">03</span>Onboard systems</p>
+          <h2 class="panel-title" id="systemsPanelTitle">Pick what's on board.</h2>
+          <p class="panel-sub">Choose a payload, then switch on the core bus systems you need. Every choice nudges the budgets in real time.</p>
+
+          <div class="field payload-field">
+            <label class="field-label" for="payload">Payload</label>
+            <div class="select-wrap">
+              <select class="select" id="payload">
+                <option value="camera" selected>Earth imaging camera</option>
+                <option value="rf">RF spectrum sensor</option>
+                <option value="science">Space science instrument</option>
+                <option value="demo">Technology demonstrator</option>
+                <option value="none">No payload — bus only</option>
+              </select>
+            </div>
+            <p class="field-hint" id="payloadHint">Adds 0.55 kg and 1.0 W to your totals.</p>
+          </div>
+
+          <div class="subsystems-head">
+            <p class="subsystems-title">Core bus systems</p>
+            <span class="subsystems-count" id="subsystemCount">5 of 5 selected</span>
+          </div>
+
+          <fieldset class="subsystem-fieldset">
+            <legend class="sr-only">Core bus systems</legend>
+            <div class="subsystem-list">
+              <label class="subsystem is-on" for="sub-cdh">
+                <input class="toggle-input sr-only" type="checkbox" id="sub-cdh" data-subsystem="cdh" checked>
+                <span class="subsystem-icon" aria-hidden="true"><svg class="icon"><use href="#i-cpu"></use></svg></span>
+                <span class="subsystem-copy">
+                  <span class="subsystem-name">Command &amp; data handling</span>
+                  <span class="subsystem-desc">Flight computer, storage &amp; software</span>
+                </span>
+                <span class="subsystem-meta"><span>0.20 kg</span><span class="meta-sep">·</span><span>0.5 W</span></span>
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+
+              <label class="subsystem is-on" for="sub-eps">
+                <input class="toggle-input sr-only" type="checkbox" id="sub-eps" data-subsystem="eps" checked>
+                <span class="subsystem-icon" aria-hidden="true"><svg class="icon"><use href="#i-bolt"></use></svg></span>
+                <span class="subsystem-copy">
+                  <span class="subsystem-name">Electrical power</span>
+                  <span class="subsystem-desc">Battery, regulation &amp; distribution</span>
+                </span>
+                <span class="subsystem-meta"><span>0.25 kg</span><span class="meta-sep">·</span><span>0.3 W</span></span>
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+
+              <label class="subsystem is-on" for="sub-comms">
+                <input class="toggle-input sr-only" type="checkbox" id="sub-comms" data-subsystem="comms" checked>
+                <span class="subsystem-icon" aria-hidden="true"><svg class="icon"><use href="#i-signal"></use></svg></span>
+                <span class="subsystem-copy">
+                  <span class="subsystem-name">Communications</span>
+                  <span class="subsystem-desc">UHF / S-band radio &amp; antennas</span>
+                </span>
+                <span class="subsystem-meta"><span>0.20 kg</span><span class="meta-sep">·</span><span>0.8 W</span></span>
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+
+              <label class="subsystem is-on" for="sub-adcs">
+                <input class="toggle-input sr-only" type="checkbox" id="sub-adcs" data-subsystem="adcs" checked>
+                <span class="subsystem-icon" aria-hidden="true"><svg class="icon"><use href="#i-adcs"></use></svg></span>
+                <span class="subsystem-copy">
+                  <span class="subsystem-name">Attitude control</span>
+                  <span class="subsystem-desc">Reaction wheels &amp; attitude sensors</span>
+                </span>
+                <span class="subsystem-meta"><span>0.40 kg</span><span class="meta-sep">·</span><span>0.9 W</span></span>
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+
+              <label class="subsystem is-on" for="sub-structure">
+                <input class="toggle-input sr-only" type="checkbox" id="sub-structure" data-subsystem="structure" checked>
+                <span class="subsystem-icon" aria-hidden="true"><svg class="icon"><use href="#i-structure"></use></svg></span>
+                <span class="subsystem-copy">
+                  <span class="subsystem-name">Structure &amp; thermal</span>
+                  <span class="subsystem-desc">Frame, rails, harness &amp; thermal path</span>
+                </span>
+                <span class="subsystem-meta"><span id="structureMass">0.65 kg</span><span class="meta-sep">·</span><span>0.2 W</span></span>
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+            </div>
+          </fieldset>
+          <p class="subsystem-tip"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>Structure &amp; thermal is the frame itself — keep it on for a realistic baseline.</span></p>
+        </section>
+      </div>
+
+      <section class="preview-column" aria-label="Live preview and budgets">
+        <article class="preview-card" aria-label="Satellite preview">
+          <div class="stage" id="previewStage">
+            <div class="stage-bg" aria-hidden="true">
+              <span class="star star-1"></span>
+              <span class="star star-2"></span>
+              <span class="star star-3"></span>
+              <span class="star star-4"></span>
+              <span class="star star-5"></span>
+              <span class="orbit orbit-a"></span>
+              <span class="orbit orbit-b"></span>
+              <span class="orbit-dot"></span>
+              <span class="sat-glow"></span>
+            </div>
+
+            <div class="stage-head">
+              <span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live preview</span>
+              <span class="stage-frame-tag" id="stageFrameTag">3U frame</span>
+            </div>
+
+            <div class="sat-viewport" id="satViewport" tabindex="0" role="group" aria-roledescription="3D preview" aria-label="Interactive 3D preview of Aurora-1, a 3U CubeSat. Drag or use the arrow keys to rotate the view.">
+              <span class="sat-shadow" aria-hidden="true"></span>
+              <div class="sat-float" aria-hidden="true">
+                <div class="satellite" id="satellite">
+                  <div class="face face-back">
+                    <span class="voxel-seams"></span>
+                  </div>
+                  <div class="face face-left">
+                    <span class="voxel-seams"></span>
+                  </div>
+                  <div class="face face-right">
+                    <span class="voxel-seams"></span>
+                  </div>
+                  <div class="face face-bottom">
+                    <span class="bottom-plate"></span>
+                    <span class="voxel-seams"></span>
+                  </div>
+                  <div class="face face-top">
+                    <span class="top-plate"></span>
+                    <span class="top-port"></span>
+                    <span class="top-beacon"></span>
+                    <span class="voxel-seams"></span>
+                  </div>
+                  <div class="face face-front">
+                    <span class="front-solar"></span>
+                    <span class="front-bus">
+                      <span class="bus-id"><span class="bus-chip"></span><span class="bus-mark">VX</span></span>
+                      <span class="camera"><span class="camera-ring"></span><span class="camera-lens"></span></span>
+                    </span>
+                    <span class="voxel-seams"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-foot">
+              <span class="drag-hint"><svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg>Drag to rotate</span>
+              <button class="view-reset-btn" id="resetViewBtn" type="button" aria-label="Reset preview angle" title="Reset view">
+                <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>
+              </button>
+              <span class="stage-dims" id="stageDims">100 × 100 × 340.5 mm</span>
+            </div>
+          </div>
+
+          <div class="preview-meta">
+            <div class="preview-meta-main">
+              <p class="mini-label preview-label">Current design</p>
+              <h2 class="preview-name" id="previewName">Aurora-1</h2>
+            </div>
+            <div class="preview-tags">
+              <span class="preview-tag preview-tag--type"><span class="tag-dot" aria-hidden="true"></span><span id="previewType">Earth observation</span></span>
+              <span class="preview-tag" id="previewOrbit">SSO · 550 km</span>
+            </div>
+          </div>
+        </article>
+
+        <section class="budget-card" aria-labelledby="budgetTitle">
+          <div class="budget-top">
+            <p class="section-tag"><span class="section-tag-num">04</span>Budget check</p>
+            <span class="status-pill" id="budgetStatus" data-tone="good"><span class="status-dot" aria-hidden="true"></span><span id="budgetStatusText">On track</span></span>
+          </div>
+          <h2 class="budget-title" id="budgetTitle">Room to spare.</h2>
+
+          <div class="budget-metrics">
+            <div class="metric">
+              <div class="metric-head">
+                <span class="metric-label">Estimated mass</span>
+                <span class="metric-limit" id="massLimitText">of 6.00 kg max</span>
+              </div>
+              <div class="metric-figure"><strong id="massValue">2.25</strong><span class="metric-unit">kg</span></div>
+              <div class="meter" id="massMeter" role="progressbar" aria-label="Estimated mass against frame allowance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38">
+                <span class="meter-fill" id="massFill" data-tone="good"></span>
+              </div>
+              <div class="metric-foot"><span id="massMargin">3.75 kg margin</span><span id="massPct">38% used</span></div>
+            </div>
+
+            <div class="metric">
+              <div class="metric-head">
+                <span class="metric-label">Estimated load</span>
+                <span class="metric-limit" id="powerLimitText">of 6.00 W solar</span>
+              </div>
+              <div class="metric-figure"><strong id="powerValue">3.70</strong><span class="metric-unit">W</span></div>
+              <div class="meter" id="powerMeter" role="progressbar" aria-label="Estimated power load against solar estimate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
+                <span class="meter-fill" id="powerFill" data-tone="good"></span>
+              </div>
+              <div class="metric-foot"><span id="powerMargin">2.30 W margin</span><span id="powerPct">62% used</span></div>
+            </div>
+          </div>
+
+          <div class="budget-callout" id="budgetCallout" data-tone="good" role="status" aria-live="polite">
+            <span class="callout-icon" aria-hidden="true">
+              <svg class="icon icon-good"><use href="#i-check"></use></svg>
+              <svg class="icon icon-warn"><use href="#i-alert"></use></svg>
+              <svg class="icon icon-info"><use href="#i-info"></use></svg>
+            </span>
+            <p id="budgetMessage">Mass and power both fit comfortably inside the 3U frame's planning limits.</p>
+          </div>
+
+          <p class="budget-note">Preview not to scale · rough planning estimates. <a href="#basics">How we estimate <span aria-hidden="true">↗</span></a></p>
+        </section>
+      </section>
+    </section>
+
+    <section class="basics" id="basics" aria-labelledby="basicsTitle">
+      <div class="basics-inner">
+        <div class="basics-head">
+          <div>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow-mark" aria-hidden="true"></span>The quick brief</p>
+            <h2 id="basicsTitle">CubeSat basics,<br><em>minus the jargon.</em></h2>
+          </div>
+          <p class="basics-lede">A few plain-English notes on frames, budgets, and what VoxelSat can — and can't — tell you.</p>
+        </div>
+
+        <div class="basics-grid">
+          <article class="info-card">
+            <div class="info-card-top">
+              <span class="info-num">01</span>
+              <span class="info-icon" aria-hidden="true"><svg class="icon"><use href="#i-structure"></use></svg></span>
+            </div>
+            <h3>What does the “U” mean?</h3>
+            <p>One unit is a 10 cm class building block. Stack units to make 1U, 2U, or 3U, or step up to wider 6U and 12U frames. VoxelSat uses the 1U, 2U, 3U, 6U and 12U envelopes from the CubeSat Design Specification (CDS Rev. 14.1).</p>
+            <p class="info-meta">1U = 100 × 100 × 113.5 mm</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-top">
+              <span class="info-num">02</span>
+              <span class="info-icon" aria-hidden="true"><svg class="icon"><use href="#i-adcs"></use></svg></span>
+            </div>
+            <h3>Which frame should I pick?</h3>
+            <p>1U is a classic first flight for a single sensor or a learning mission. 3U is a versatile middle ground, with room for a camera, real attitude control and a solid power budget. Go to 6U or 12U when the instrument needs more aperture or more room to breathe.</p>
+            <p class="info-meta">Mass allowances: 2 / 4 / 6 / 12 / 24 kg</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-top">
+              <span class="info-num">03</span>
+              <span class="info-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"></use></svg></span>
+            </div>
+            <h3>What do the budgets mean?</h3>
+            <p>Estimated mass adds up a simple subsystem list against the frame's allowance. Estimated load compares orbit-average draw with a solar estimate of 2 W per U. Because the payload list is small and fixed, 6U and 12U builds usually leave wide margins — room for instruments this toy doesn't model. If a budget is over or nearly so, switch something off or step up a frame.</p>
+            <p class="info-meta">Planning estimates, not a flight design</p>
+          </article>
+        </div>
+
+        <div class="basics-footnote">
+          <span class="footnote-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"></use></svg></span>
+          <p><strong>Built for big-picture thinking.</strong> VoxelSat is a concept tool, not a substitute for a real engineering review. Solar generation, mass and power figures are simplified planning averages; a flight-ready mission needs detailed structural, thermal, electrical and regulatory analysis.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand brand--light" href="#top" aria-label="VoxelSat — back to top">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="6.5" y="2.6" width="11" height="5.4" rx="1.4" fill="#D9F26B"/><rect x="6.5" y="9.3" width="11" height="5.4" rx="1.4" fill="#F8F5EC"/><rect x="6.5" y="16" width="11" height="5.4" rx="1.4" fill="#E86232"/></svg>
+              </span>
+              <span class="brand-word">voxel<span>sat</span></span>
+            </a>
+            <p>Small satellites, thoughtfully planned.</p>
+          </div>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#designer">Designer</a>
+            <a href="#basics">CubeSat basics</a>
+            <a href="#top">Back to top ↑</a>
+          </nav>
+        </div>
+        <div class="footer-base">
+          <span>© <span id="year">2026</span> VoxelSat. A concept-planning tool.</span>
+          <span>Made for curious minds.</span>
+        </div>
+      </div>
+  </footer>
+
+  <!-- Mission brief dialog -->
+  <dialog class="modal" id="briefDialog" aria-labelledby="briefDialogTitle">
+    <div class="modal-card brief-modal">
+      <div class="modal-top">
+        <p class="section-tag"><span class="section-tag-num">Export</span>Mission brief</p>
+        <button class="modal-close" id="briefCloseBtn" type="button" aria-label="Close mission brief">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="modal-heading">
+        <h2 id="briefDialogTitle">Your design, ready to go.</h2>
+        <p>A clean snapshot for your notes, your team, or your next review.</p>
+      </div>
+
+      <div class="brief-paper">
+        <div class="brief-paper-head">
+          <div class="brief-paper-title">
+            <p class="brief-kicker">CubeSat concept</p>
+            <h3 id="briefName">Aurora-1</h3>
+            <p class="brief-meta" id="briefMeta">Earth observation · SSO · 550 km</p>
+          </div>
+          <span class="status-pill" id="briefStatus" data-tone="good"><span class="status-dot" aria-hidden="true"></span><span id="briefStatusText">On track</span></span>
+        </div>
+
+        <div class="brief-stats">
+          <div>
+            <span>Frame</span>
+            <strong id="briefFrame">3U</strong>
+            <small id="briefDims">100 × 100 × 340.5 mm</small>
+          </div>
+          <div>
+            <span>Estimated mass</span>
+            <strong id="briefMass">2.25 kg</strong>
+            <small id="briefMassCap">of 6.00 kg allowance</small>
+          </div>
+          <div>
+            <span>Estimated load</span>
+            <strong id="briefPower">3.70 W</strong>
+            <small id="briefPowerCap">of 6.00 W solar</small>
+          </div>
+        </div>
+
+        <div class="brief-columns">
+          <div>
+            <p class="mini-label">Onboard systems</p>
+            <ul class="brief-systems" id="briefSystems"></ul>
+          </div>
+          <div>
+            <p class="mini-label">Payload</p>
+            <p class="brief-payload" id="briefPayload">Earth imaging camera</p>
+            <p class="mini-label brief-second-label">Budget read-out</p>
+            <p class="brief-readout" id="briefReadout">Both budgets sit comfortably within the frame's planning limits.</p>
+          </div>
+        </div>
+
+        <p class="brief-generated">Generated <span id="briefDate">19 Dec 2026</span> · Planning estimates only</p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="downloadJsonBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span>Download JSON</span>
+        </button>
+        <button class="btn btn-secondary" id="copySummaryBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+          <span>Copy summary</span>
+        </button>
+        <button class="btn btn-secondary" id="printBriefBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-print"></use></svg>
+          <span>Print / save PDF</span>
+        </button>
+      </div>
+      <p class="modal-feedback" id="briefFeedback" role="status" aria-live="polite"></p>
+      <p class="modal-note">Your design stays in this browser. Nothing is uploaded or sent anywhere.</p>
+    </div>
+  </dialog>
+
+  <!-- Reset confirmation dialog -->
+  <dialog class="modal reset-dialog" id="resetDialog" aria-labelledby="resetDialogTitle">
+    <div class="modal-card reset-card">
+      <div class="modal-top">
+        <p class="section-tag"><span class="section-tag-num">Reset</span>Fresh start</p>
+        <button class="modal-close" id="resetCloseBtn" type="button" aria-label="Close reset dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <span class="reset-icon" aria-hidden="true"><svg class="icon"><use href="#i-rotate"></use></svg></span>
+      <h2 id="resetDialogTitle">Start with a clean slate?</h2>
+      <p>This clears your current design and takes you back to the starting 3U setup. Your saved draft will be replaced.</p>
+      <div class="modal-actions reset-actions">
+        <button class="btn btn-secondary" id="resetCancelBtn" type="button">Keep my design</button>
+        <button class="btn btn-primary" id="resetConfirmBtn" type="button">
+          <span>Reset design</span>
+          <span class="btn-orb" aria-hidden="true"><svg class="icon"><use href="#i-reset"></use></svg></span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Print-only mission brief -->
+  <section class="print-sheet" id="printSheet" aria-hidden="true">
+    <header class="print-header">
+      <div class="print-brand">
+        <span class="print-brand-mark" aria-hidden="true"></span>
+        <span>voxelsat</span>
+      </div>
+      <span class="print-kicker">CubeSat concept brief</span>
+    </header>
+    <p class="print-date" id="printDate">19 Dec 2026</p>
+    <h1 id="printName">Aurora-1</h1>
+    <p class="print-meta" id="printMeta">Earth observation · SSO · 550 km</p>
+
+    <div class="print-grid">
+      <div><span>Frame</span><strong id="printFrame">3U</strong><small id="printDims">100 × 100 × 340.5 mm</small></div>
+      <div><span>Estimated mass</span><strong id="printMass">2.25 kg</strong><small id="printMassCap">of 6.00 kg allowance</small></div>
+      <div><span>Estimated load</span><strong id="printPower">3.70 W</strong><small id="printPowerCap">of 6.00 W solar</small></div>
+      <div><span>Budget status</span><strong id="printStatus">On track</strong><small id="printStatusText">Both budgets sit comfortably within the frame's planning limits.</small></div>
+    </div>
+
+    <div class="print-section">
+      <h2>Onboard systems</h2>
+      <ul class="print-systems" id="printSystems"></ul>
+    </div>
+    <div class="print-section">
+      <h2>Payload</h2>
+      <p id="printPayload">Earth imaging camera — adds 0.55 kg and 1.0 W</p>
+    </div>
+
+    <p class="print-note">This is a concept-stage estimate produced with VoxelSat. Frame dimensions and mass allowances follow the CubeSat Design Specification (CDS Rev. 14.1). Power generation assumes 2 W per U orbit-average, and subsystem mass and power values are simplified planning averages. A flight-ready mission requires detailed structural, thermal, electrical and regulatory analysis.</p>
+    <footer class="print-footer">
+      <span>Generated with VoxelSat</span>
+      <span>Concept design · Not for flight</span>
+    </footer>
+  </section>
+
+  <noscript>
+    <div class="noscript">VoxelSat's designer needs JavaScript to update the preview and budgets. Please enable JavaScript and reload the page.</div>
+  </noscript>
+</body>
+</html>
