@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="VoxelSat is a simple CubeSat mission designer. Pick a 1U–6U frame, choose your payload and subsystems, check mass and power budgets, and export a mission brief.">
+  <meta name="description" content="VoxelSat is a simple CubeSat mission designer. Pick a 1U–12U frame, choose your payload and subsystems, check mass and power budgets, and export a mission brief.">
   <meta name="theme-color" content="#F3F0E7">
   <title>VoxelSat — Design your CubeSat</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -70,14 +70,14 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>CubeSat mission designer</p>
         <h1 id="heroTitle">Your mission.<br>Your <em>CubeSat.</em></h1>
-        <p class="hero-lede">Choose a 1U–6U frame, pick what's on board, and watch your mass and power budgets take shape in real time. No CAD degree required.</p>
+        <p class="hero-lede">Choose a 1U–12U frame, pick what's on board, and watch your mass and power budgets take shape in real time. No CAD degree required.</p>
       </div>
       <div class="hero-steps">
         <p class="mini-label">A three-step start</p>
         <ol class="hero-step-list">
           <li>
             <span class="hero-step-num">01</span>
-            <div><strong>Pick a frame.</strong><span>Start small at 1U or stretch out to 6U.</span></div>
+            <div><strong>Pick a frame.</strong><span>Start small at 1U or stretch out to 12U.</span></div>
           </li>
           <li>
             <span class="hero-step-num">02</span>
@@ -142,6 +142,16 @@
                   <span class="frame-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
                 </span>
                 <span class="frame-name">6U</span>
+              </label>
+              <label class="frame-card">
+                <input class="sr-only" type="radio" name="frame" value="12U">
+                <span class="frame-card-top">
+                  <span class="frame-icon" aria-hidden="true">
+                    <svg class="frame-svg" viewBox="0 0 44 44"><rect x="8" y="4" width="28" height="36" rx="2.2" fill="currentColor" fill-opacity=".09"/><path d="M17.3 4v36M26.7 4v36M8 13h28M8 22h28M8 31h28"/></svg>
+                  </span>
+                  <span class="frame-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                </span>
+                <span class="frame-name">12U</span>
               </label>
             </div>
           </fieldset>
@@ -426,7 +436,7 @@
               <span class="info-icon" aria-hidden="true"><svg class="icon"><use href="#i-structure"></use></svg></span>
             </div>
             <h3>What does the “U” mean?</h3>
-            <p>One unit is a 10 cm class building block. Stack units to make 1U, 2U, or 3U, or step up to a wider 6U frame. VoxelSat uses the 1U, 2U, 3U and 6U envelopes from the CubeSat Design Specification (CDS Rev. 14.1).</p>
+            <p>One unit is a 10 cm class building block. Stack units to make 1U, 2U, or 3U, or step up to wider 6U and 12U frames. VoxelSat uses the 1U, 2U, 3U, 6U and 12U envelopes from the CubeSat Design Specification (CDS Rev. 14.1).</p>
             <p class="info-meta">1U = 100 × 100 × 113.5 mm</p>
           </article>
 
@@ -436,8 +446,8 @@
               <span class="info-icon" aria-hidden="true"><svg class="icon"><use href="#i-adcs"></use></svg></span>
             </div>
             <h3>Which frame should I pick?</h3>
-            <p>1U is a classic first flight for a single sensor or a learning mission. 3U is a versatile middle ground, with room for a camera, real attitude control and a solid power budget. Go to 6U when the instrument needs more aperture or more room to breathe.</p>
-            <p class="info-meta">Mass allowances: 2 / 4 / 6 / 12 kg</p>
+            <p>1U is a classic first flight for a single sensor or a learning mission. 3U is a versatile middle ground, with room for a camera, real attitude control and a solid power budget. Go to 6U or 12U when the instrument needs more aperture or more room to breathe.</p>
+            <p class="info-meta">Mass allowances: 2 / 4 / 6 / 12 / 24 kg</p>
           </article>
 
           <article class="info-card">
@@ -446,7 +456,7 @@
               <span class="info-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"></use></svg></span>
             </div>
             <h3>What do the budgets mean?</h3>
-            <p>Estimated mass adds up a simple subsystem list against the frame's allowance. Estimated load compares orbit-average draw with a solar estimate of 2 W per U. Because the payload list is small and fixed, 6U builds usually leave a wide margin — room for instruments this toy doesn't model. If a budget is over or nearly so, switch something off or step up a frame.</p>
+            <p>Estimated mass adds up a simple subsystem list against the frame's allowance. Estimated load compares orbit-average draw with a solar estimate of 2 W per U. Because the payload list is small and fixed, 6U and 12U builds usually leave wide margins — room for instruments this toy doesn't model. If a budget is over or nearly so, switch something off or step up a frame.</p>
             <p class="info-meta">Planning estimates, not a flight design</p>
           </article>
         </div>
