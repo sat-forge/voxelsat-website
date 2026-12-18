@@ -10,19 +10,18 @@ const SOLAR_W_PER_U = 2.0;
 const EPS = 0.0001;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-/* CubeSat Design Specification, Rev. 14.1 — 1U, 2U, 3U, 6U and 12U envelopes.
+/* CubeSat Design Specification, Rev. 14.1 — 1U, 2U, 3U and 6U envelopes.
    Width / depth / height are in millimetres. Mass allowances in kilograms. */
 const FRAMES = {
   '1U': { units: 1, w: 100, d: 100, h: 113.5, allowance: 2, dims: '100 × 100 × 113.5 mm', cols: 1, rows: 1, layers: 1 },
   '2U': { units: 2, w: 100, d: 100, h: 227, allowance: 4, dims: '100 × 100 × 227 mm', cols: 1, rows: 2, layers: 1 },
   '3U': { units: 3, w: 100, d: 100, h: 340.5, allowance: 6, dims: '100 × 100 × 340.5 mm', cols: 1, rows: 3, layers: 1 },
-  '6U': { units: 6, w: 226.3, d: 100, h: 366, allowance: 12, dims: '226.3 × 100 × 366 mm', cols: 2, rows: 3, layers: 1 },
-  '12U': { units: 12, w: 226.3, d: 226.3, h: 366, allowance: 24, dims: '226.3 × 226.3 × 366 mm', cols: 2, rows: 3, layers: 2 }
+  '6U': { units: 6, w: 226.3, d: 100, h: 366, allowance: 12, dims: '226.3 × 100 × 366 mm', cols: 2, rows: 3, layers: 1 }
 };
 
 /* The preview is illustrative, not to scale. Larger frames still get more
    visual presence, while every frame fits comfortably inside the stage. */
-const FRAME_DISPLAY_SCALE = { '1U': 0.68, '2U': 0.82, '3U': 0.92, '6U': 1, '12U': 1 };
+const FRAME_DISPLAY_SCALE = { '1U': 0.68, '2U': 0.82, '3U': 0.92, '6U': 1 };
 
 const MISSION_TYPES = {
   earth: 'Earth observation',
@@ -858,7 +857,7 @@ function buildExport(model, copy) {
       summary: copy.message
     },
     assumptions: [
-      'Frame dimensions and mass allowances follow the CubeSat Design Specification (CDS Rev. 14.1) for 1U, 2U, 3U, 6U and 12U.',
+      'Frame dimensions and mass allowances follow the CubeSat Design Specification (CDS Rev. 14.1) for 1U, 2U, 3U and 6U.',
       'Solar generation assumes 2 W per U orbit-average.',
       'Subsystem mass and power figures are simplified planning averages, not a bill of materials.',
       'This is a concept-stage estimate and is not flight-ready.'

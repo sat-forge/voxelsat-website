@@ -1,6 +1,6 @@
 # VoxelSat
 
-**A small, friendly CubeSat mission designer.** Pick a standard 1U–12U frame, choose a payload and core bus systems, watch mass and power budgets update live, and export a mission brief.
+**A small, friendly CubeSat mission designer.** Pick a standard 1U–6U frame, choose a payload and core bus systems, watch mass and power budgets update live, and export a mission brief.
 
 ![VoxelSat CubeSat designer on desktop](docs/screenshots/desktop.png)
 
@@ -8,7 +8,7 @@ VoxelSat is a dependency-free static website: plain HTML, CSS and JavaScript, wi
 
 ## What it does cry about it
 
-- **Frame sizes:** 1U, 2U, 3U, 6U and 12U standard CubeSat envelopes from the CubeSat Design Specification (CDS Rev. 14.1), with dimensions and mass allowances shown inline.
+- **Frame sizes:** 1U, 2U, 3U and 6U standard CubeSat envelopes from the CubeSat Design Specification (CDS Rev. 14.1), with dimensions and mass allowances shown inline.
 - **Mission profile:** mission name, mission type, and target orbit.
 - **Payload:** Earth imaging camera, RF spectrum sensor, space science instrument, technology demonstrator, or none.
 - **Core systems:** command & data handling, electrical power, communications, attitude control, and structure & thermal — each can be toggled on or off.
@@ -45,9 +45,8 @@ VoxelSat is a **concept-planning toy**, not a flight design tool. The numbers ar
 | 2U | 100 × 100 × 227 mm | 4 kg | 4.0 W |
 | 3U | 100 × 100 × 340.5 mm | 6 kg | 6.0 W |
 | 6U | 226.3 × 100 × 366 mm | 12 kg | 12.0 W |
-| 12U | 226.3 × 226.3 × 366 mm | 24 kg | 24.0 W |
 
-Dimensions and mass allowances follow the 1U–12U envelopes and limits in Cal Poly's **CubeSat Design Specification, Rev. 14.1**. Solar generation is a planning placeholder: **2 W per U**, orbit-average.
+Dimensions and mass allowances follow the 1U–6U envelopes and limits in Cal Poly's **CubeSat Design Specification, Rev. 14.1**. Solar generation is a planning placeholder: **2 W per U**, orbit-average.
 
 ### Subsystems
 
@@ -80,7 +79,7 @@ Dimensions and mass allowances follow the 1U–12U envelopes and limits in Cal P
 
 These figures are illustrative averages, not a bill of materials. A real mission needs proper structural, thermal, electrical, regulatory and launch-provider analysis.
 
-The payload and subsystem catalogue is deliberately small. As a result, 6U and 12U builds usually show wide margins — think of that spare capacity as room for instruments this toy doesn't model, not as a real mass or power reserve. Structure & thermal represents the frame itself and can be left on as the baseline.
+The payload and subsystem catalogue is deliberately small. As a result, 6U builds usually show wide margins — think of that spare capacity as room for instruments this toy doesn't model, not as a real mass or power reserve. Structure & thermal represents the frame itself and can be left on as the baseline.
 
 ## Project structure
 
